@@ -277,8 +277,8 @@ function projectRow(p, url) {
   return `<li class="project">
   ${p.logo ? `<img class="project-logo" src="${esc(url(p.logo))}" alt="" width="64" height="64" loading="lazy" decoding="async" onerror="this.remove()">` : '<span class="project-logo project-logo-empty" aria-hidden="true"></span>'}
   <div class="project-body">
-    <h4 class="project-name">${esc(p.name)}</h4>
-    <p>${esc(p.text)}</p>
+    <h4 class="project-name"${p.lang ? ` lang="${esc(p.lang)}"` : ''}>${esc(p.name)}</h4>
+    <p${p.lang ? ` lang="${esc(p.lang)}"` : ''}>${esc(p.text)}</p>
   </div>
   ${p.href ? `<a class="text-link" href="${esc(url(p.href))}"${external ? ' target="_blank" rel="noopener"' : ''}>${esc(p.hrefLabel || 'Aç')}<span class="sr-only">: ${esc(p.name)}</span></a>` : ''}
 </li>`;
@@ -644,6 +644,15 @@ ${LISTEN_DIALOG}` +
   );
 }
 
+// Yapim > Kreatif Uretim: public/ altindaki bagimsiz sayfalar (metinler sayfalarin kendi basligi ve aciklamasi)
+const KREATIF_URETIM = [
+  { name: 'Amasya Bedelli Kiti', text: 'Kişisel sayfa, şifreyle açılır.', href: 'bedelli-amasya/' },
+  { name: 'Lifelines', text: 'Bir hayat, bin ihtimal. Dünyanın herhangi bir yerinde doğ, bir hayatı baştan sona yaşa. Gerçek dünya istatistikleriyle çalışan Türkçe yaşam simülasyonu.', href: 'oyunlar/lifelines/' },
+  { name: 'Leonida Görev Defteri', text: 'GTA VI için spoilersız Türkçe takip defteri: hikaye görevleri, bütün yan görevler, %100 listesi, koleksiyon sayaçları, easter egg\'ler ve şematik Leonida haritası.', href: 'gta6/' },
+  { name: 'Sunny Acres', text: 'A cheerful game studio site for a cozy farming game that gets more wrong the further you scroll.', href: 'sunny-acres/', lang: 'en' },
+  { name: 'N.O.S.Y. Agency', text: 'A parody website for a fictional, very nosy federal agency that turns into surveillance horror as you scroll.', href: 'nosy/', lang: 'en' },
+];
+
 function yapimPage() {
   const depth = 1;
   const url = makeUrl(depth);
@@ -675,11 +684,10 @@ ${pageHero(depth, god, { title: 'Yapım', lead: 'Yolculuk, kültür, lezzet ve t
   </div>
 </section>
 
-<section class="section" id="oyunlar" aria-labelledby="h-oyunlar">
-  <div class="wrap harita-cta">
-    ${sectionHead('oyunlar', 'Oyunlar', 'Tarayıcıda oynanan küçük bağımsız oyunlar.')}
-    <p><strong>Lifelines</strong>: Bir hayat, bin ihtimal. Dünyanın herhangi bir yerinde doğ, bir hayatı baştan sona yaşa. Gerçek dünya istatistikleriyle çalışan Türkçe yaşam simülasyonu.</p>
-    <p><a class="btn btn-primary" href="${esc(url('oyunlar/lifelines/'))}">Lifelines'ı oyna</a></p>
+<section class="section" id="kreatif-uretim" aria-labelledby="h-kreatif-uretim">
+  <div class="wrap">
+    ${sectionHead('kreatif-uretim', 'Kreatif Üretim', '')}
+    <ul class="project-list">${KREATIF_URETIM.map((p) => projectRow(p, url)).join('')}</ul>
   </div>
 </section>
 

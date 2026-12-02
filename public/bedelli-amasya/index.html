@@ -146,8 +146,21 @@ table.sched tr:last-child td{border-bottom:0}
 @media (prefers-reduced-motion:reduce){.meter span{transition:none}}
 </style>
 
+<style id="kilit-css">html:not(.acik) body>:not(#kilit){display:none!important}#kilit{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px 16px;background:#f2f3ee;font-family:"IBM Plex Sans",system-ui,sans-serif;color:#1d211c}html.acik #kilit{display:none}#kilit form{width:100%;max-width:320px;text-align:center}#kilit h1{font:700 28px/1.1 "Barlow Condensed",system-ui,sans-serif;margin:0 0 16px;text-transform:uppercase}#kilit input{width:100%;font-size:20px;padding:12px;border:1px solid #9aa092;border-radius:6px;text-align:center;letter-spacing:.3em;background:#fff}#kilit button{margin-top:12px;width:100%;padding:12px;font-size:16px;font-weight:600;border:0;border-radius:6px;background:#1d211c;color:#fff;cursor:pointer}#kilit .hata{color:#a3261c;min-height:1.4em;margin:10px 0 0}</style>
+<script>try{if(sessionStorage.getItem('bk-acik')==='1')document.documentElement.classList.add('acik')}catch(e){}</script>
 </head>
 <body>
+<div id="kilit">
+  <form autocomplete="off">
+    <h1>Şifre</h1>
+    <label for="kilit-sifre" class="sr-only" style="position:absolute;left:-9999px">Şifre</label>
+    <input id="kilit-sifre" type="password" inputmode="numeric" autocomplete="off" required autofocus>
+    <button type="submit">Gir</button>
+    <p class="hata" role="alert" aria-live="assertive"></p>
+  </form>
+  <noscript><p>Bu sayfa için JavaScript gerekir.</p></noscript>
+</div>
+<script>(function(){var f=document.querySelector('#kilit form');f.addEventListener('submit',function(e){e.preventDefault();var i=document.getElementById('kilit-sifre');if(i.value==='1224'){try{sessionStorage.setItem('bk-acik','1')}catch(x){}document.documentElement.classList.add('acik');scrollTo(0,0)}else{f.querySelector('.hata').textContent='Şifre yanlış.';i.value='';i.focus()}})})();</script>
 <div class="wrap">
   <header>
     <p class="eyebrow">Saha defteri · Bedelli askerlik</p>
