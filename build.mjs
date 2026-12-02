@@ -646,11 +646,11 @@ ${LISTEN_DIALOG}` +
 
 // Yapim > Kreatif Uretim: public/ altindaki bagimsiz sayfalar (metinler sayfalarin kendi basligi ve aciklamasi)
 const KREATIF_URETIM = [
-  { name: 'Amasya Bedelli Kiti', text: 'Kişisel sayfa, şifreyle açılır.', href: 'bedelli-amasya/' },
-  { name: 'Lifelines', text: 'Bir hayat, bin ihtimal. Dünyanın herhangi bir yerinde doğ, bir hayatı baştan sona yaşa. Gerçek dünya istatistikleriyle çalışan Türkçe yaşam simülasyonu.', href: 'oyunlar/lifelines/' },
-  { name: 'Leonida Görev Defteri', text: 'GTA VI için spoilersız Türkçe takip defteri: hikaye görevleri, bütün yan görevler, %100 listesi, koleksiyon sayaçları, easter egg\'ler ve şematik Leonida haritası.', href: 'gta6/' },
-  { name: 'Sunny Acres', text: 'A cheerful game studio site for a cozy farming game that gets more wrong the further you scroll.', href: 'sunny-acres/', lang: 'en' },
-  { name: 'N.O.S.Y. Agency', text: 'A parody website for a fictional, very nosy federal agency that turns into surveillance horror as you scroll.', href: 'nosy/', lang: 'en' },
+  { name: 'Amasya Bedelli Kiti', text: 'Kişisel sayfa, şifreyle açılır.', href: 'bedelli-amasya/', logo: 'assets/img/kreatif/bedelli.svg' },
+  { name: 'Lifelines', text: 'Bir hayat, bin ihtimal. Dünyanın herhangi bir yerinde doğ, bir hayatı baştan sona yaşa. Gerçek dünya istatistikleriyle çalışan Türkçe yaşam simülasyonu.', href: 'oyunlar/lifelines/', logo: 'assets/img/kreatif/lifelines.svg' },
+  { name: 'Leonida Görev Defteri', text: 'GTA VI için spoilersız Türkçe takip defteri: hikaye görevleri, bütün yan görevler, %100 listesi, koleksiyon sayaçları, easter egg\'ler ve şematik Leonida haritası.', href: 'gta6/', logo: 'assets/img/kreatif/gta6.svg' },
+  { name: 'Sunny Acres', text: 'A cheerful game studio site for a cozy farming game that gets more wrong the further you scroll.', href: 'sunny-acres/', logo: 'assets/img/kreatif/sunny-acres.svg', lang: 'en' },
+  { name: 'N.O.S.Y. Agency', text: 'A parody website for a fictional, very nosy federal agency that turns into surveillance horror as you scroll.', href: 'nosy/', logo: 'assets/img/kreatif/nosy.svg', lang: 'en' },
 ];
 
 function yapimPage() {
