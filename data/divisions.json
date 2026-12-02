@@ -74,12 +74,15 @@
   {
     "id": "kreatif",
     "name": "Aedilis Curiosa",
-    "summary": "Günlük hayattaki küçük “neden?” sorularına kısa videolarla cevap veren, kuruluş aşamasındaki yeni marka.",
+    "summary": "Her hafta tek bir imkansız “What if...?” sorusunu kısa videolarla cevaplayan yeni marka.",
     "logo": "assets/img/aedilis-curiosa.webp",
     "logoAlt": "Aedilis Curiosa logosu: lacivert zeminde altın ve turkuaz halkalar içinde, turuncu-mor parıltılı, kocaman gözlü gülen siyah yüz ve iki yıldız",
     "parent": {
-      "name": "Kısa bilgi videoları",
-      "text": "Günlük hayattaki küçük “neden?” sorularına 40-120 saniyelik, İngilizce ve çoğunlukla yapay zeka destekli videolarla cevap verir. Kediler tuvalet sonrası neden zoomlar, neden hıçkırırız gibi."
+      "name": "What if...?",
+      "nameLang": "en",
+      "text": "Her hafta tek bir imkansız soru, İngilizce ve çoğunlukla yapay zeka destekli kısa videolarla.",
+      "banner": "assets/img/aedilis-curiosa-banner.webp",
+      "bannerAlt": "Aedilis Curiosa banner'ı: lacivert zeminde solda gülen, sağda uyuyan iki karakter, ortada WHAT IF...? başlığı ve One impossible question, every week yazısı"
     },
     "logoSmall": true,
     "social": [

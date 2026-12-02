@@ -287,8 +287,9 @@ function projectRow(p, url) {
 function divisionBlock(d, url) {
   const parent = d.parent
     ? `<div class="parent">
-    <h4 class="project-name">${esc(d.parent.name)}</h4>
+    <h4 class="project-name"${d.parent.nameLang ? ` lang="${esc(d.parent.nameLang)}"` : ''}>${esc(d.parent.name)}</h4>
     <p>${esc(d.parent.text)}</p>
+    ${d.parent.banner ? `<img class="division-banner" src="${esc(url(d.parent.banner))}" alt="${esc(d.parent.bannerAlt || '')}" width="1200" height="344" loading="lazy" decoding="async">` : ''}
     ${d.parent.href ? `<a class="text-link" href="${esc(url(d.parent.href))}" target="_blank" rel="noopener">${esc(d.parent.hrefLabel)}</a>` : ''}
   </div>`
     : '';
@@ -299,7 +300,7 @@ function divisionBlock(d, url) {
   <div class="division-id">
     <img class="division-logo${d.logoSmall ? ' division-logo-sm' : ''}" src="${esc(url(d.logo))}" alt="${esc(d.logoAlt)}" width="360" height="360" loading="lazy" decoding="async">
     <h3>${esc(d.name)}</h3>
-    <p>${esc(d.summary)}</p>
+    <p>${esc(d.summary).replace(/What if\.\.\.\?/g, '<span lang="en">What if...?</span>')}</p>
   </div>
   <div class="division-work">
     ${parent}
