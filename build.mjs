@@ -398,6 +398,14 @@ async function hubPage() {
     await Promise.all(
       hub.gods.map(async (g, i) => {
         const square = g.shape === 'square';
+        if (!g.image.endsWith('.svg')) {
+          return `<li class="god god-${i + 1}">
+      <a href="${esc(url(g.href))}" aria-label="${esc(g.label)}: ${esc(g.desc)}">
+        <img class="god-emblem${square ? ' god-square' : ''}" src="${esc(url(g.image))}" alt="" width="480" height="480" decoding="async">
+        <span class="god-label"${g.lang ? ` lang="${esc(g.lang)}"` : ''}>${esc(g.label)}</span>
+      </a>
+    </li>`;
+        }
         let svg = (await readFile(path.join(ROOT, g.image), 'utf8')).trim();
         svg = svg.replace(/<svg\b[^>]*>/, (open) => {
           const vb = open.match(/viewBox="[^"]*"/)[0];
@@ -406,7 +414,7 @@ async function hubPage() {
         return `<li class="god god-${i + 1}">
       <a href="${esc(url(g.href))}" aria-label="${esc(g.label)}: ${esc(g.desc)}">
         ${svg}
-        <span class="god-label">${esc(g.label)}</span>
+        <span class="god-label"${g.lang ? ` lang="${esc(g.lang)}"` : ''}>${esc(g.label)}</span>
       </a>
     </li>`;
       })

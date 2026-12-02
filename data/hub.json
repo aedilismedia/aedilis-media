@@ -50,6 +50,17 @@
       "desc": "Kut Mührü: roman.",
       "tagline": "Roman",
       "shape": "square"
+    },
+    {
+      "id": "aedilisnoir",
+      "label": "Aedilis Noir",
+      "god": "Roman",
+      "href": "https://aedilisnoir.aedilismedia.com",
+      "image": "assets/img/aedilis-noir.webp",
+      "desc": "Aedilis Noir: Günah Körfezi, roman.",
+      "tagline": "Roman",
+      "shape": "square",
+      "lang": "en"
     }
   ]
 }

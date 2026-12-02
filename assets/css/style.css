@@ -316,9 +316,9 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .god a:hover .god-emblem, .god a:focus-visible .god-emblem { transform: translateY(-6px) scale(1.04); }
 .god a:hover .god-label, .god a:focus-visible .god-label { border-bottom-color: var(--gold); color: var(--gold); }
 
-/* masaüstü: logo ortada, beş öğe etrafında beşgen düzende (üst Kut Mührü, sağ üst Yapım, sağ alt Günlük, sol alt İletişim, sol üst Müzik); alt orta boş, slogan orada */
+/* masaüstü: logo ortada, altı öğe etrafında (üstte yan yana Kut Mührü ve Aedilis Noir, sağ üst Yapım, sağ alt Günlük, sol alt İletişim, sol üst Müzik); alt orta boş, slogan orada */
 @media (min-width: 52rem) {
-  .stage { --logo-w: min(36svh, 30vw, 27rem); --pair: calc(max(var(--logo-w) / 2, 7rem) + 8svh + 1.5rem); display: block; position: relative; height: 100%; align-self: stretch; }
+  .stage { --logo-w: min(36svh, 30vw, 27rem); --pair: calc(max(var(--logo-w) / 2, 7rem) + 8svh + 1.5rem); --top-gap: max(7rem, 10svh + 2rem); display: block; position: relative; height: 100%; align-self: stretch; }
   .stage-center { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
   .stage-logo { width: var(--logo-w); }
   .stage-motto { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); width: 15em; text-wrap: balance; text-align: center; margin: clamp(0.4rem, 1.5svh, 1rem) 0 0; }
@@ -326,7 +326,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .god .god-emblem { height: min(18svh, 17rem); }
   .god .god-emblem.god-square { height: min(17svh, 15rem); }
   .god-label { font-size: clamp(0.8rem, 1.3svh + 0.3rem, 1.05rem); }
-  .god-5 { left: 50%; top: 15%; }
+  .god-5 { left: calc(50% - var(--top-gap)); top: 15%; }
+  .god-6 { left: calc(50% + var(--top-gap)); top: 15%; }
   .god-2 { left: 85%; top: 39%; }
   .god-3 { left: calc(50% + var(--pair)); top: 78.3%; }
   .god-4 { left: calc(50% - var(--pair)); top: 78.3%; }
@@ -380,7 +381,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .hub-foot p { margin: 0; line-height: 1.3; font-size: 0.75rem; color: var(--stone-muted); letter-spacing: 0.04em; }
 
 @media (max-width: 51.99rem) {
-  .stage { grid-template-columns: repeat(5, minmax(0, 1fr)); align-content: center; column-gap: 0.25rem; row-gap: clamp(0.5rem, 2.5svh, 1.4rem); }
+  .stage { grid-template-columns: repeat(6, minmax(0, 1fr)); align-content: center; column-gap: 0.25rem; row-gap: clamp(0.5rem, 2.5svh, 1.4rem); }
   .stage-center { grid-column: 1 / -1; grid-row: 1; }
   .stage-logo { width: min(40svh, 74vw, 22rem); }
   .god-1 { grid-column: 1; grid-row: 2; justify-self: center; }
@@ -388,9 +389,10 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .god-3 { grid-column: 3; grid-row: 2; justify-self: center; }
   .god-4 { grid-column: 4; grid-row: 2; justify-self: center; }
   .god-5 { grid-column: 5; grid-row: 2; justify-self: center; }
-  .god-1, .god-2, .god-3, .god-4, .god-5 { align-self: end; }
-  .god-1, .god-3 { transform: translateY(-1.6svh); }
-  .god-2, .god-4 { transform: translateY(1.2svh); }
+  .god-6 { grid-column: 6; grid-row: 2; justify-self: center; }
+  .god-1, .god-2, .god-3, .god-4, .god-5, .god-6 { align-self: end; }
+  .god-1, .god-3, .god-5 { transform: translateY(-1.6svh); }
+  .god-2, .god-4, .god-6 { transform: translateY(1.2svh); }
   .god a { padding: 0.1rem; gap: 0.2rem; }
   .god .god-emblem { width: 100%; height: auto; max-height: 30svh; }
   .god .god-emblem.god-square { width: 100%; height: auto; aspect-ratio: 1; }
@@ -399,7 +401,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 
 @media (prefers-reduced-motion: no-preference) {
   .stage-logo, .god { animation: hub-in 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
-  .god-5 { animation-delay: 0.65s; }
+  .god-5 { animation-delay: 0.65s; } .god-6 { animation-delay: 0.75s; }
   .god-1 { animation-delay: 0.25s; } .god-2 { animation-delay: 0.35s; } .god-3 { animation-delay: 0.45s; } .god-4 { animation-delay: 0.55s; }
 }
 @keyframes hub-in { from { opacity: 0; } to { opacity: 1; } }
