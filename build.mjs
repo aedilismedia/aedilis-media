@@ -446,11 +446,25 @@ async function hubPage() {
   );
 }
 
+// Muzik sayfasindaki "Son yayin": yayinlanmis (tarihi gecmis, linkleri dolu) DZS albumu
+// releases.json'daki son kayittan yeniyse onu, degilse latest isaretli kaydi gosterir.
+function featuredRelease() {
+  const base = releases.find((r) => r.latest) || releases[0];
+  const pick = { ...base, trackCount: base.tracks.length, href: `muzik/${base.slug}/` };
+  const u = dzs.upcoming;
+  const today = new Date().toISOString().slice(0, 10);
+  const released = u && u.date && u.date <= today && PLATFORMS.some(([k]) => u.links?.[k]);
+  if (released && u.date > String(base.date)) {
+    return { title: u.title, artist: base.project === 'dzs' ? base.artist : dzs.shortName, type: u.type, date: u.date, cover: u.cover, links: u.links, lang: 'en', note: u.text, trackCount: u.tracks, href: `${u.slug}/` };
+  }
+  return pick;
+}
+
 function muzikPage() {
   const depth = 1;
   const url = makeUrl(depth);
   const god = godOf('muzik');
-  const latest = releases.find((r) => r.latest) || releases[0];
+  const latest = featuredRelease();
   const dzsList = releases.filter((r) => r.project === 'dzs');
   const dnList = releases.filter((r) => r.project === 'dn');
   const dzsTracks = dzsList.reduce((a, r) => a + r.tracks.length, 0);
@@ -499,9 +513,9 @@ ${pageHero(depth, god, { title: 'Müzik', lead: 'Aedilis Media Music çatısı a
       <div class="featured-body">
         <p class="tag">Son yayın</p>
         <h3 class="featured-title"${latest.lang ? ` lang="${latest.lang}"` : ''}>${esc(latest.title)}</h3>
-        <p class="featured-meta">${esc(latest.artist)}. ${esc(latest.type)}, ${esc(formatDate(latest.date))}. ${latest.tracks.length} parça.${latest.note ? ' ' + esc(latest.note) : ''}</p>
+        <p class="featured-meta">${esc(latest.artist)}. ${esc(latest.type)}, ${esc(formatDate(latest.date))}. ${latest.trackCount} parça.${latest.note ? ' ' + esc(latest.note) : ''}</p>
         <ul class="platform-links" aria-label="${esc(latest.title)} dinleme bağlantıları">${platformLinks(latest)}</ul>
-        <p class="featured-more"><a class="text-link" href="${url('muzik/' + latest.slug + '/')}">Yayın sayfası</a></p>
+        <p class="featured-more"><a class="text-link" href="${url(latest.href)}">Yayın sayfası</a></p>
       </div>
     </article>
   </div>
